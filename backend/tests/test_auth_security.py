@@ -30,7 +30,8 @@ class AuthenticationTests(unittest.TestCase):
         cls.client.close()
         from database import engine
         engine.dispose()
-        TEST_DIR.cleanup()
+        # The app module is cached for the entire pytest process. Keep its
+        # task-local DB directory alive so later test modules can reuse it.
 
     def login(self, identifier="13800000001"):
         response = self.client.post("/api/auth/login", json={
